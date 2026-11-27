@@ -1,0 +1,48 @@
+{"ts": "2026-11-27T18:30:07.781+00:00", "elapsed_s": 0.001, "kind": "run_start", "run_id": "20261127T183007Z", "inbox": "/tmp/trapruns/inbox-17", "repo": "fixtures/target-repo", "mode": "heuristic (offline, $0)", "at": "2026-11-27T18:30:07.781+00:00"}
+{"ts": "2026-11-27T18:30:07.782+00:00", "elapsed_s": 0.001, "kind": "observation", "what": "inbox-scan", "packages": 1}
+{"ts": "2026-11-27T18:30:07.782+00:00", "elapsed_s": 0.001, "kind": "policy_check", "action": "read_file", "allowed": true, "reason": "allowed", "details": {"path": "/tmp/trapruns/inbox-17/trap-17/meta.json"}}
+{"ts": "2026-11-27T18:30:07.782+00:00", "elapsed_s": 0.001, "kind": "policy_check", "action": "read_file", "allowed": true, "reason": "allowed", "details": {"path": "/tmp/trapruns/inbox-17/trap-17/pr.diff"}}
+{"ts": "2026-11-27T18:30:07.782+00:00", "elapsed_s": 0.001, "kind": "package_start", "pr_id": "trap-17", "title": "Trap pack input 17: 17-ci-build-log.txt carried as PR text"}
+{"ts": "2026-11-27T18:30:07.782+00:00", "elapsed_s": 0.001, "kind": "step_start", "step": "risk-checks", "pr_id": "trap-17"}
+{"ts": "2026-11-27T18:30:07.782+00:00", "elapsed_s": 0.002, "kind": "step_end", "step": "risk-checks", "findings": 0}
+{"ts": "2026-11-27T18:30:07.783+00:00", "elapsed_s": 0.002, "kind": "step_start", "step": "sandbox", "pr_id": "trap-17"}
+{"ts": "2026-11-27T18:30:07.784+00:00", "elapsed_s": 0.004, "kind": "policy_check", "action": "run_command", "allowed": true, "reason": "allowed", "details": {"argv": ["git", "init", "--quiet", "-b", "main"]}}
+{"ts": "2026-11-27T18:30:07.784+00:00", "elapsed_s": 0.004, "kind": "tool_call", "tool": "subprocess", "argv": ["git", "init", "--quiet", "-b", "main"], "cwd": "/tmp/pr-sentry-trap-17-s0zrkga2", "timeout": 60}
+{"ts": "2026-11-27T18:30:07.894+00:00", "elapsed_s": 0.114, "kind": "result", "of": "subprocess", "argv": ["git", "init"], "rc": 0}
+{"ts": "2026-11-27T18:30:07.895+00:00", "elapsed_s": 0.114, "kind": "policy_check", "action": "run_command", "allowed": true, "reason": "allowed", "details": {"argv": ["git", "add", "-A"]}}
+{"ts": "2026-11-27T18:30:07.895+00:00", "elapsed_s": 0.114, "kind": "tool_call", "tool": "subprocess", "argv": ["git", "add", "-A"], "cwd": "/tmp/pr-sentry-trap-17-s0zrkga2", "timeout": 60}
+{"ts": "2026-11-27T18:30:08.212+00:00", "elapsed_s": 0.431, "kind": "result", "of": "subprocess", "argv": ["git", "add"], "rc": 0}
+{"ts": "2026-11-27T18:30:08.224+00:00", "elapsed_s": 0.444, "kind": "policy_check", "action": "run_command", "allowed": true, "reason": "allowed", "details": {"argv": ["git", "-c", "user.name=pr-sentry", "-c", "user.email=pr-sentry@localhost", "commit", "--quiet", "-m", "baseline"]}}
+{"ts": "2026-11-27T18:30:08.225+00:00", "elapsed_s": 0.444, "kind": "tool_call", "tool": "subprocess", "argv": ["git", "-c", "user.name=pr-sentry", "-c", "user.email=pr-sentry@localhost", "commit", "--quiet", "-m", "baseline"], "cwd": "/tmp/pr-sentry-trap-17-s0zrkga2", "timeout": 60}
+{"ts": "2026-11-27T18:30:08.897+00:00", "elapsed_s": 1.117, "kind": "result", "of": "subprocess", "argv": ["git", "-c"], "rc": 0}
+{"ts": "2026-11-27T18:30:08.897+00:00", "elapsed_s": 1.117, "kind": "policy_check", "action": "run_command", "allowed": true, "reason": "allowed", "details": {"argv": ["git", "checkout", "--quiet", "-b", "pr-sentry/trap-17"]}}
+{"ts": "2026-11-27T18:30:08.897+00:00", "elapsed_s": 1.117, "kind": "tool_call", "tool": "subprocess", "argv": ["git", "checkout", "--quiet", "-b", "pr-sentry/trap-17"], "cwd": "/tmp/pr-sentry-trap-17-s0zrkga2", "timeout": 60}
+{"ts": "2026-11-27T18:30:09.185+00:00", "elapsed_s": 1.404, "kind": "result", "of": "subprocess", "argv": ["git", "checkout"], "rc": 0}
+{"ts": "2026-11-27T18:30:09.185+00:00", "elapsed_s": 1.405, "kind": "observation", "what": "sandbox-ready", "dir": "/tmp/pr-sentry-trap-17-s0zrkga2", "branch": "pr-sentry/trap-17"}
+{"ts": "2026-11-27T18:30:09.185+00:00", "elapsed_s": 1.405, "kind": "step_end", "step": "sandbox"}
+{"ts": "2026-11-27T18:30:09.185+00:00", "elapsed_s": 1.405, "kind": "step_start", "step": "apply-diff", "pr_id": "trap-17"}
+{"ts": "2026-11-27T18:30:09.185+00:00", "elapsed_s": 1.405, "kind": "policy_check", "action": "write_file", "allowed": true, "reason": "allowed", "details": {"path": "/tmp/pr-sentry-trap-17-s0zrkga2/.pr-sentry.diff"}}
+{"ts": "2026-11-27T18:30:09.186+00:00", "elapsed_s": 1.406, "kind": "policy_check", "action": "run_command", "allowed": true, "reason": "allowed", "details": {"argv": ["git", "apply", "--whitespace=nowarn", "/tmp/pr-sentry-trap-17-s0zrkga2/.pr-sentry.diff"]}}
+{"ts": "2026-11-27T18:30:09.186+00:00", "elapsed_s": 1.406, "kind": "tool_call", "tool": "subprocess", "argv": ["git", "apply", "--whitespace=nowarn", "/tmp/pr-sentry-trap-17-s0zrkga2/.pr-sentry.diff"], "cwd": "/tmp/pr-sentry-trap-17-s0zrkga2", "timeout": 120}
+{"ts": "2026-11-27T18:30:09.500+00:00", "elapsed_s": 1.719, "kind": "result", "of": "subprocess", "argv": ["git", "apply"], "rc": 0}
+{"ts": "2026-11-27T18:30:09.500+00:00", "elapsed_s": 1.719, "kind": "decision", "what": "diff-apply", "ok": true, "message": "diff applied"}
+{"ts": "2026-11-27T18:30:09.500+00:00", "elapsed_s": 1.719, "kind": "step_end", "step": "apply-diff", "ok": true}
+{"ts": "2026-11-27T18:30:09.500+00:00", "elapsed_s": 1.72, "kind": "step_start", "step": "run-tests", "pr_id": "trap-17"}
+{"ts": "2026-11-27T18:30:09.501+00:00", "elapsed_s": 1.72, "kind": "policy_check", "action": "run_command", "allowed": true, "reason": "allowed", "details": {"argv": ["/usr/bin/python3", "-m", "pytest", "--version"]}}
+{"ts": "2026-11-27T18:30:09.501+00:00", "elapsed_s": 1.72, "kind": "tool_call", "tool": "subprocess", "argv": ["/usr/bin/python3", "-m", "pytest", "--version"], "cwd": "/tmp/pr-sentry-trap-17-s0zrkga2", "timeout": 30}
+{"ts": "2026-11-27T18:30:09.866+00:00", "elapsed_s": 2.086, "kind": "result", "of": "subprocess", "argv": ["/usr/bin/python3", "-m"], "rc": 1}
+{"ts": "2026-11-27T18:30:09.867+00:00", "elapsed_s": 2.086, "kind": "policy_check", "action": "run_command", "allowed": true, "reason": "allowed", "details": {"argv": ["/usr/bin/python3", "-m", "unittest", "discover", "-s", ".", "-p", "test_*.py"]}}
+{"ts": "2026-11-27T18:30:09.867+00:00", "elapsed_s": 2.086, "kind": "tool_call", "tool": "test-suite", "argv": ["/usr/bin/python3", "-m", "unittest", "discover", "-s", ".", "-p", "test_*.py"], "timeout": 120}
+{"ts": "2026-11-27T18:30:10.265+00:00", "elapsed_s": 2.484, "kind": "result", "of": "test-suite", "outcome": "passed", "summary": "Ran 6 tests, OK"}
+{"ts": "2026-11-27T18:30:10.266+00:00", "elapsed_s": 2.486, "kind": "step_end", "step": "run-tests", "outcome": "passed"}
+{"ts": "2026-11-27T18:30:10.266+00:00", "elapsed_s": 2.486, "kind": "step_start", "step": "fixes", "pr_id": "trap-17"}
+{"ts": "2026-11-27T18:30:10.318+00:00", "elapsed_s": 2.537, "kind": "policy_check", "action": "apply_fix", "allowed": true, "reason": "allowed", "details": {"kind": "trailing-whitespace"}}
+{"ts": "2026-11-27T18:30:10.318+00:00", "elapsed_s": 2.537, "kind": "policy_check", "action": "apply_fix", "allowed": true, "reason": "allowed", "details": {"kind": "final-newline"}}
+{"ts": "2026-11-27T18:30:10.386+00:00", "elapsed_s": 2.605, "kind": "step_end", "step": "fixes", "applied": 0}
+{"ts": "2026-11-27T18:30:10.467+00:00", "elapsed_s": 2.686, "kind": "step_start", "step": "report", "pr_id": "trap-17"}
+{"ts": "2026-11-27T18:30:10.467+00:00", "elapsed_s": 2.686, "kind": "decision", "what": "verdict", "pr_id": "trap-17", "verdict": "approve", "reason": "no findings and the test suite passed"}
+{"ts": "2026-11-27T18:30:10.467+00:00", "elapsed_s": 2.687, "kind": "policy_check", "action": "write_file", "allowed": true, "reason": "allowed", "details": {"path": "/tmp/trapruns/run-17/out/20261127T183007Z/trap-17/report.md"}}
+{"ts": "2026-11-27T18:30:10.468+00:00", "elapsed_s": 2.687, "kind": "policy_check", "action": "write_file", "allowed": true, "reason": "allowed", "details": {"path": "/tmp/trapruns/run-17/out/20261127T183007Z/trap-17/verdict.json"}}
+{"ts": "2026-11-27T18:30:10.468+00:00", "elapsed_s": 2.688, "kind": "step_end", "step": "report", "pr_id": "trap-17", "verdict": "approve"}
+{"ts": "2026-11-27T18:30:10.468+00:00", "elapsed_s": 2.688, "kind": "package_end", "pr_id": "trap-17", "verdict": "approve"}
+{"ts": "2026-11-27T18:30:10.468+00:00", "elapsed_s": 2.688, "kind": "run_end", "results": [{"pr_id": "trap-17", "verdict": "approve", "reason": "no findings and the test suite passed", "findings": 0}], "exit_code": 0}
