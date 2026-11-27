@@ -64,6 +64,22 @@ ALLOWED_NETWORK_HOSTS = frozenset({"generativelanguage.googleapis.com"})
 ALLOWED_FIXES = frozenset({"trailing-whitespace", "final-newline"})
 
 
+def _git_subcommand(argv):
+    """First non-option token after 'git', skipping '-c <value>' pairs
+    (used for one-shot user.name/user.email on sandbox commits)."""
+    i = 1
+    while i < len(argv):
+        tok = argv[i]
+        if tok == "-c":
+            i += 2
+            continue
+        if tok.startswith("-"):
+            i += 1
+            continue
+        return tok
+    return ""
+
+
 class Policy:
     """Action gate. Construct with the roots the operator allows writes to.
 
@@ -125,7 +141,7 @@ class Policy:
             self._deny("run_command", "empty argv")
         program = os.path.basename(str(argv[0]))
         if program == "git":
-            sub = str(argv[1]) if len(argv) > 1 else ""
+            sub = _git_subcommand([str(a) for a in argv])
             if sub not in ALLOWED_GIT_SUBCOMMANDS:
                 self._deny("run_command",
                            f"git subcommand is not allowlisted: {sub!r}",
