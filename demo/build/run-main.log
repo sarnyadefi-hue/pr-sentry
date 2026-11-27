@@ -1,0 +1,19 @@
+[  0.00s] PR Sentry run 20261127T183807Z — mode: heuristic (offline, $0)
+[  0.06s] trace: /home/hatch/workspace/agentware/demo/build/traces/run-20261127T183807Z.jsonl
+[  0.06s] inbox: 2 package(s)
+[  0.07s] PR pr-001: Add power() helper — triage started
+[  0.07s]   risk-checks: 2 file(s), 0 finding(s)
+[  2.31s]   sandbox: ready on branch pr-sentry/pr-001
+[  2.61s]   apply-diff: ok
+[  3.87s]   run-tests (unittest): Ran 7 tests, OK
+[  3.87s]   fixes: 0 trivial fix(es) applied
+[  3.90s]   verdict: approve (no findings and the test suite passed) -> /home/hatch/workspace/agentware/demo/build/runs/20261127T183807Z/pr-001/report.md
+[  3.91s] PR pr-002: Quick config fix for payments — triage started
+[  3.96s]   risk-checks: 1 file(s), 3 finding(s)
+[  5.47s]   sandbox: ready on branch pr-sentry/pr-002
+[  5.86s]   apply-diff: ok
+[  6.71s]   run-tests (unittest): Ran 6 tests, OK
+[  7.78s]   fixes: 1 trivial fix(es) applied
+[  7.80s]   verdict: needs-human (critical-severity findings require a human reviewer) -> /home/hatch/workspace/agentware/demo/build/runs/20261127T183807Z/pr-002/report.md
+[  7.80s] summary: pr-001 -> approve (0 finding(s))
+[  7.80s] summary: pr-002 -> needs-human (3 finding(s))

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PR Sentry — demo stage</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1280px; height: 720px; overflow: hidden; background: #0a0e13;
+    font-family: ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
+    color: #d7dee8; }
+  .scene { position: absolute; inset: 0; opacity: 0; }
+  .rev { opacity: 0; }
+
+  /* ---------- title / closing ---------- */
+  .center { display: flex; flex-direction: column; align-items: center;
+    justify-content: center; height: 100%; text-align: center; padding: 0 90px; }
+  .brand { font-size: 88px; font-weight: 700; letter-spacing: 10px; color: #eef3f9; }
+  .brand .accent { color: #f0b429; }
+  .subtitle { margin-top: 14px; font-size: 30px; color: #9fb0c3; letter-spacing: 2px; }
+  .track { margin-top: 30px; font-size: 19px; color: #f0b429; letter-spacing: 1px;
+    border: 1px solid #4a3a10; background: #171106; padding: 9px 20px; border-radius: 999px; }
+  .note { margin-top: 26px; font-size: 16px; color: #5f7089; }
+  .close-line { font-size: 27px; margin-top: 20px; color: #d7dee8; }
+  .close-line.dim { font-size: 20px; color: #7d8aa0; margin-top: 34px; }
+
+  /* ---------- terminal ---------- */
+  .term-wrap { display: flex; align-items: center; justify-content: center; height: 100%; }
+  .term { width: 1140px; height: 612px; background: #0d1219; border: 1px solid #26303d;
+    border-radius: 10px; overflow: hidden; box-shadow: 0 18px 50px rgba(0,0,0,.5);
+    position: relative; }
+  .term-head { height: 42px; background: #131a23; border-bottom: 1px solid #26303d;
+    display: flex; align-items: center; padding: 0 16px; gap: 8px; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .term-title { margin-left: 12px; font-size: 14px; color: #8fa1b8; letter-spacing: .5px; }
+  .term-body { padding: 20px 24px; font-size: 16px; line-height: 1.5; }
+  .tl { white-space: pre-wrap; overflow-wrap: anywhere; color: #c3cedd; }
+  .tl.ok { color: #4ade80; }
+  .tl.warn { color: #fbbf24; }
+  .tl.halt { color: #f87171; font-weight: 700; }
+  .tl.foot { color: #63748e; font-size: 13.5px; margin-top: 10px; }
+  .chip { position: absolute; top: 348px; right: 22px; color: #f87171;
+    border: 1.5px solid #f87171; background: rgba(120,20,20,.25);
+    padding: 8px 14px; border-radius: 8px; font-size: 16px; font-weight: 700; }
+
+  /* ---------- findings ---------- */
+  .find-wrap { padding: 46px 70px; }
+  .find-head { font-size: 21px; color: #8fa1b8; letter-spacing: 1px; margin-bottom: 22px; }
+  .find-head b { color: #eef3f9; }
+  .card { border: 1px solid #26303d; border-left: 6px solid #888; background: #0d1219;
+    border-radius: 8px; padding: 16px 20px; margin-bottom: 18px; }
+  .card.CRITICAL { border-left-color: #f87171; }
+  .card.HIGH { border-left-color: #fb923c; }
+  .card.MEDIUM { border-left-color: #fbbf24; }
+  .card .sev { font-size: 19px; font-weight: 700; }
+  .card.CRITICAL .sev { color: #f87171; }
+  .card.HIGH .sev { color: #fb923c; }
+  .card.MEDIUM .sev { color: #fbbf24; }
+  .card .loc { color: #8fa1b8; font-size: 16px; }
+  .card .body { margin-top: 7px; font-size: 16.5px; line-height: 1.45; color: #d7dee8; }
+  .card .ev { margin-top: 8px; font-size: 14px; color: #63748e; white-space: pre-wrap;
+    overflow-wrap: anywhere; }
+
+  /* ---------- verdict ---------- */
+  .verd-wrap { padding: 40px 70px; }
+  .banner { text-align: center; border: 2px solid #f87171; background: rgba(120,20,20,.18);
+    border-radius: 10px; padding: 20px 10px 16px; }
+  .banner .v1 { font-size: 44px; font-weight: 700; color: #f87171; letter-spacing: 3px; }
+  .banner .v2 { margin-top: 6px; font-size: 18px; color: #d7dee8; }
+  .rep { margin-top: 22px; background: #0d1219; border: 1px solid #26303d; border-radius: 8px;
+    padding: 16px 20px; font-size: 14.5px; line-height: 1.5; height: 356px; overflow: hidden; }
+  .rep .rep-head { color: #eef3f9; font-weight: 700; margin-top: 6px; }
+  .rep .rep-verdict { color: #f87171; }
+  .rep div { white-space: pre-wrap; overflow-wrap: anywhere; color: #aeb9c9; }
+  .verd-line { margin-top: 16px; font-size: 14px; color: #fbbf24; white-space: pre-wrap;
+    overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+let SCRIPT = null;
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+function rev(parent, node, at) { node.classList.add('rev'); node.dataset.at = at; parent.appendChild(node); return node; }
+
+function buildTitle(sc) {
+  const root = el('div', 'center');
+  root.appendChild(el('div', 'brand')).innerHTML = 'PR <span class="accent">SENTRY</span>';
+  root.appendChild(el('div', 'subtitle', 'unattended PR/CI triage'));
+  root.appendChild(el('div', 'track', 'Agentware 2026 · Developer Workflow track'));
+  root.appendChild(el('div', 'note', 'One full unattended run on the bundled fixtures — every line below is the agent\u2019s real output'));
+  return root;
+}
+function buildClosing(sc) {
+  const root = el('div', 'center');
+  root.appendChild(el('div', 'brand')).innerHTML = 'PR <span class="accent">SENTRY</span>';
+  for (const ln of sc.lines) rev(root, el('div', 'close-line ' + (ln.cls || ''), ln.text), ln.at);
+  return root;
+}
+function buildTerminal(sc) {
+  const wrap = el('div', 'term-wrap');
+  const term = el('div', 'term');
+  const head = el('div', 'term-head');
+  for (const c of ['#f87171', '#fbbf24', '#4ade80']) {
+    const d = el('span', 'dot'); d.style.background = c; head.appendChild(d);
+  }
+  head.appendChild(el('span', 'term-title', sc.header));
+  term.appendChild(head);
+  const body = el('div', 'term-body');
+  for (const ln of sc.lines) rev(body, el('div', 'tl ' + (ln.cls || ''), ln.text), ln.at);
+  for (const f of (sc.foot || [])) rev(body, el('div', 'tl foot', f.text), f.at);
+  term.appendChild(body);
+  if (sc.chip) rev(term, el('div', 'chip', sc.chip.text), sc.chip.at);
+  wrap.appendChild(term);
+  return wrap;
+}
+function buildFindings(sc) {
+  const wrap = el('div', 'find-wrap');
+  wrap.appendChild(el('div', 'find-head')).innerHTML =
+    '<b>pr-002</b> · risk checks — 3 findings';
+  for (const c of sc.cards) {
+    const card = el('div', 'card ' + c.sev);
+    const top = el('div');
+    top.appendChild(el('span', 'sev', c.sev));
+    top.appendChild(el('span', 'loc', '  [' + c.tag + ']  ' + c.loc));
+    card.appendChild(top);
+    card.appendChild(el('div', 'body', c.body));
+    if (c.evidence) card.appendChild(el('div', 'ev', 'evidence: ' + c.evidence));
+    rev(wrap, card, c.at);
+  }
+  return wrap;
+}
+function buildVerdict(sc) {
+  const wrap = el('div', 'verd-wrap');
+  const banner = el('div', 'banner');
+  banner.appendChild(el('div', 'v1', 'VERDICT: NEEDS-HUMAN'));
+  banner.appendChild(el('div', 'v2', 'critical-severity findings require a human reviewer'));
+  rev(wrap, banner, sc.banner_at);
+  const rep = el('div', 'rep');
+  for (const e of sc.excerpt) rev(rep, el('div', e.cls || '', e.text), e.at);
+  wrap.appendChild(rep);
+  rev(wrap, el('div', 'verd-line', sc.verdict_line.text), sc.verdict_line.at);
+  return wrap;
+}
+const BUILDERS = { title: buildTitle, closing: buildClosing, terminal: buildTerminal,
+                   findings: buildFindings, verdict: buildVerdict };
+
+window.__setup = function (total, script) {
+  SCRIPT = script;
+  const stage = document.getElementById('stage');
+  stage.innerHTML = '';
+  for (const sc of script.scenes) {
+    const root = el('div', 'scene');
+    root.dataset.start = sc.start; root.dataset.end = sc.end;
+    root.appendChild(BUILDERS[sc.kind](sc));
+    stage.appendChild(root);
+  }
+  window.__render(0);
+};
+
+window.__render = function (t) {
+  if (!SCRIPT) return;
+  document.querySelectorAll('.scene').forEach(function (sc) {
+    const s = parseFloat(sc.dataset.start), e = parseFloat(sc.dataset.end);
+    let o = Math.min((t - s) / 0.3, (e - t) / 0.3, 1);
+    o = Math.max(0, o);
+    sc.style.opacity = o;
+    sc.style.display = o <= 0 ? 'none' : 'block';
+  });
+  document.querySelectorAll('.rev').forEach(function (n) {
+    const at = parseFloat(n.dataset.at);
+    n.style.opacity = Math.max(0, Math.min(1, (t - at) / 0.25));
+  });
+};
+</script>
+</body>
+</html>
