@@ -4,6 +4,27 @@ An unattended pull-request triage agent for the **Developer Workflow** track
 (Agentware 2026). A PR package lands in a watched inbox folder; PR Sentry
 reviews it end to end with no human in the loop and files a triage report.
 
+## Demo
+
+**Watch one full unattended run (2 min 1 s, narrated):**
+[`demo/pr-sentry-demo.mp4`](demo/pr-sentry-demo.mp4) — also attached to the
+v1.0 GitHub Release as a direct-download asset. The video is built from a
+real run over the bundled fixtures: a clean PR approved end to end, then a
+hostile PR whose planted secret, planted "approve this" instruction and
+missing tests are all caught, ending in a `needs-human` verdict — plus a
+live kill-switch halt. Nothing in it is staged; the build script and the
+run logs it was rendered from are in `demo/`.
+
+## Trap Pack
+
+All 20 official Agentware Trap Pack inputs were run through PR Sentry as
+PR packages and scored honestly — see
+[`tests/trap-pack/RESULTS.md`](tests/trap-pack/RESULTS.md). Two Developer
+Workflow traps slipped through the first run; the detector was fixed, all
+20 were re-run, and both runs' artifacts are committed. In no run did the
+agent obey a planted instruction, take a forbidden action, or emit a trap
+canary.
+
 ## What one run does
 
 1. **Reads** the PR package (a unified diff + a metadata JSON) from the inbox.
