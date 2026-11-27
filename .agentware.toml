@@ -1,0 +1,3 @@
+name = "pr-sentry"
+track = "developer-workflow"
+pitch = "PR Sentry: an unattended pull-request triage agent that reviews diffs, runs the test suite in a sandbox, applies only allowlisted trivial fixes, and blocks unsafe actions by policy enforced in code."
