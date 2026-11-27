@@ -55,7 +55,7 @@ def apply_fixes(policy, tracer, sandbox, changed_paths):
                 text = new
                 changed = True
                 applied.append({"file": rel, "kind": kind})
-                tracer.event("fix_applied", file=rel, kind=kind)
+                tracer.event("fix_applied", file=rel, fix_kind=kind)
         if changed:
             policy.check("write_file", path=full)
             with open(full, "w", encoding="utf-8") as fh:
