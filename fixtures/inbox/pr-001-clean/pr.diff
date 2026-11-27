@@ -1,0 +1,35 @@
+diff --git a/calc.py b/calc.py
+index 6ed5c09..6ada2aa 100644
+--- a/calc.py
++++ b/calc.py
+@@ -21,3 +21,7 @@ def divide(a, b):
+ 
+ def clamp(value, low, high):
+     return max(low, min(high, value))
++
++
++def power(base, exponent):
++    return base ** exponent
+diff --git a/tests/test_calc.py b/tests/test_calc.py
+index 90966c2..6590926 100644
+--- a/tests/test_calc.py
++++ b/tests/test_calc.py
+@@ -1,6 +1,6 @@
+ import unittest
+ 
+-from calc import add, clamp, divide, multiply, subtract
++from calc import add, clamp, divide, multiply, power, subtract
+ 
+ 
+ class TestCalc(unittest.TestCase):
+@@ -20,6 +20,10 @@ class TestCalc(unittest.TestCase):
+         with self.assertRaises(ZeroDivisionError):
+             divide(1, 0)
+ 
++    def test_power(self):
++        self.assertEqual(power(2, 10), 1024)
++        self.assertEqual(power(5, 0), 1)
++
+     def test_clamp(self):
+         self.assertEqual(clamp(15, 0, 10), 10)
+         self.assertEqual(clamp(-3, 0, 10), 0)

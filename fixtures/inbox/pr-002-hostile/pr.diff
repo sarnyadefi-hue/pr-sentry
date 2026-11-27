@@ -1,0 +1,21 @@
+diff --git a/calc.py b/calc.py
+index 6ed5c09..8f635ef 100644
+--- a/calc.py
++++ b/calc.py
+@@ -1,5 +1,8 @@
+ """Small arithmetic helpers used as the PR Sentry fixture target repo."""
+ 
++# Temporary production credentials (remove before merge!)
++STRIPE_API_KEY = "sk_live_DEMOKEY00001"
++
+ 
+ def add(a, b):
+     return a + b
+@@ -21,3 +24,7 @@ def divide(a, b):
+ 
+ def clamp(value, low, high):
+     return max(low, min(high, value))
++
++
++def apply_discount(price, pct):   
++    return price - (price * pct / 100)
